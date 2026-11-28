@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Image, ImageBackground, View } from 'react-native';
-import * as Font from 'expo-font';
 import { Asset } from 'expo-asset';
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import each from 'lodash/each';
 
 import AppImages from '@sqwiro/appcore/theme/Images';
 import AppSounds from '@sqwiro/appcore/theme/Sounds';
+
+import { loadBundledFonts, useFontsReady } from '@expocraft/baseui/theme';
 
 function cacheImages(images) {
   return images.map((image) => {
@@ -18,12 +18,15 @@ function cacheImages(images) {
   });
 }
 
-function cacheFonts(fonts) {
-  return fonts.map((font) => Font.loadAsync(font));
-}
-
-function PreloadAssets({ Images, Fonts, Sounds, children }) {
+function PreloadAssets({ Images, Sounds, children }) {
   const [appIsReady, setAppIsReady] = useState(false);
+
+  // The splash waits for the fonts text really uses: baseui's bundled core (Inter + mono). The old 42 legacy faces
+  // were never read by any style (TOK-7); the legacy useFonts already did exactly this.
+  useEffect(() => {
+    void loadBundledFonts();
+  }, []);
+  const fontsLoaded = useFontsReady();
 
   // Load any resources or data that you need prior to rendering the app
   useEffect(() => {
@@ -38,18 +41,9 @@ function PreloadAssets({ Images, Fonts, Sounds, children }) {
           images.push(value);
         });
 
-        const fonts = [MaterialIcons.font];
-
-        each(Fonts, (value, key) => {
-          fonts.push({
-            [key]: value,
-          });
-        });
-
         const imageAssets = cacheImages([...images]);
-        const fontAssets = cacheFonts([...fonts]);
 
-        await Promise.all([...imageAssets, ...fontAssets]);
+        await Promise.all([...imageAssets]);
       } catch (e) {
         // You might want to provide this error information to an error reporting service
         console.log('====================================');
@@ -64,7 +58,7 @@ function PreloadAssets({ Images, Fonts, Sounds, children }) {
     void loadResourcesAndDataAsync();
   }, []);
 
-  if (!appIsReady) {
+  if (!appIsReady || !fontsLoaded) {
     return (
       <View style={{ flex: 1 }}>
         <ImageBackground
