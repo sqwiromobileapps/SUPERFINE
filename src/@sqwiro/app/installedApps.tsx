@@ -174,13 +174,13 @@
         const loadSystemApp = () => Promise.resolve().then(() => require("@sqwiro/systemapps/system/SystemApp"));
         const SystemApp = lazyRoot(loadSystemApp, "SystemApp");
         
-        import { SmartcustomerhelpMenuButton } from '@sqwiro/customercareapps/smartcustomerhelp/SmartcustomerhelpMenuButton';
-        const loadSmartcustomerhelpApp = () => Promise.resolve().then(() => require("@sqwiro/customercareapps/smartcustomerhelp/SmartcustomerhelpApp"));
-        const SmartcustomerhelpApp = lazyRoot(loadSmartcustomerhelpApp, "SmartcustomerhelpApp");
+        import { SmartcustomercareMenuButton } from '@sqwiro/customercareapps/smartcustomercare/SmartcustomercareMenuButton';
+        const loadSmartcustomercareApp = () => Promise.resolve().then(() => require("@sqwiro/customercareapps/smartcustomercare/SmartcustomercareApp"));
+        const SmartcustomercareApp = lazyRoot(loadSmartcustomercareApp, "SmartcustomercareApp");
         
-        import { SmartsqwirosupportMenuButton } from '@sqwiro/customercareapps/smartsqwirosupport/SmartsqwirosupportMenuButton';
-        const loadSmartsqwirosupportApp = () => Promise.resolve().then(() => require("@sqwiro/customercareapps/smartsqwirosupport/SmartsqwirosupportApp"));
-        const SmartsqwirosupportApp = lazyRoot(loadSmartsqwirosupportApp, "SmartsqwirosupportApp");
+        import { SqwirosupportMenuButton } from '@sqwiro/customercareapps/sqwirosupport/SqwirosupportMenuButton';
+        const loadSqwirosupportApp = () => Promise.resolve().then(() => require("@sqwiro/customercareapps/sqwirosupport/SqwirosupportApp"));
+        const SqwirosupportApp = lazyRoot(loadSqwirosupportApp, "SqwirosupportApp");
         
         import { SqwiropayMenuButton } from '@sqwiro/cloudhubapps/sqwiropay/SqwiropayMenuButton';
         const loadSqwiropayApp = () => Promise.resolve().then(() => require("@sqwiro/cloudhubapps/sqwiropay/SqwiropayApp"));
@@ -1329,19 +1329,19 @@
             );
           },
         },
-"magneta_application/smartcustomerhelp": {
-          id: "smartcustomerhelp",
-          _ref: "magneta_application/smartcustomerhelp",
-          AppId: "smartcustomerhelp",
-          packageName: "@sqwiromobilecustomercareapps/smartcustomerhelp",
-          appRoot: "@sqwiro/customercareapps/smartcustomerhelp",
-          RootComponent: SmartcustomerhelpApp,
-          MenuButton: SmartcustomerhelpMenuButton,
+"magneta_application/smartcustomercare": {
+          id: "smartcustomercare",
+          _ref: "magneta_application/smartcustomercare",
+          AppId: "smartcustomercare",
+          packageName: "@sqwiromobilecustomercareapps/smartcustomercare",
+          appRoot: "@sqwiro/customercareapps/smartcustomercare",
+          RootComponent: SmartcustomercareApp,
+          MenuButton: SmartcustomercareMenuButton,
           groupId: "customercareapps",
           loadComponent: () => {
             return (
               <SafeLazy
-                loader={loadSmartcustomerhelpApp}
+                loader={loadSmartcustomercareApp}
                 fallback={<LoadingComponent />}
                 errorFallback={AppNotFound}
               />
@@ -1351,7 +1351,7 @@
             return (
               <SafeLazy
                 loader={() => {
-                  return Promise.resolve({ default: SmartcustomerhelpMenuButton });
+                  return Promise.resolve({ default: SmartcustomercareMenuButton });
                 }}
                 fallback={<LoadingMenuButton />}
                 errorFallback={<LoadingMenuButton />}
@@ -1359,19 +1359,19 @@
             );
           },
         },
-"magneta_application/smartsqwirosupport": {
-          id: "smartsqwirosupport",
-          _ref: "magneta_application/smartsqwirosupport",
-          AppId: "smartsqwirosupport",
-          packageName: "@sqwiromobilecustomercareapps/smartsqwirosupport",
-          appRoot: "@sqwiro/customercareapps/smartsqwirosupport",
-          RootComponent: SmartsqwirosupportApp,
-          MenuButton: SmartsqwirosupportMenuButton,
+"magneta_application/sqwirosupport": {
+          id: "sqwirosupport",
+          _ref: "magneta_application/sqwirosupport",
+          AppId: "sqwirosupport",
+          packageName: "@sqwiromobilecustomercareapps/sqwirosupport",
+          appRoot: "@sqwiro/customercareapps/sqwirosupport",
+          RootComponent: SqwirosupportApp,
+          MenuButton: SqwirosupportMenuButton,
           groupId: "customercareapps",
           loadComponent: () => {
             return (
               <SafeLazy
-                loader={loadSmartsqwirosupportApp}
+                loader={loadSqwirosupportApp}
                 fallback={<LoadingComponent />}
                 errorFallback={AppNotFound}
               />
@@ -1381,7 +1381,7 @@
             return (
               <SafeLazy
                 loader={() => {
-                  return Promise.resolve({ default: SmartsqwirosupportMenuButton });
+                  return Promise.resolve({ default: SqwirosupportMenuButton });
                 }}
                 fallback={<LoadingMenuButton />}
                 errorFallback={<LoadingMenuButton />}
@@ -1479,6 +1479,9 @@
             );
           },
         } }
+
+      // MOB-322 (F-2682): the apps' declared per-user storage, which appcore's sign-out clears
+      export { appSignOutStorage } from './appSignOutStorage';
 
       export default installedApps;
       
