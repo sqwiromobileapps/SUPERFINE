@@ -19,7 +19,7 @@
     "ota:publish": "node ../SQWIRO_SCRIPTS/check-fingerprint.js && npx eas-cli update --channel sdk56"
   },
   "dependencies": {
-    "@cloudhub-ux/graphql": "1.2.182",
+    "@cloudhub-ux/graphql": "1.2.183",
     "@noble/hashes": "2.4.0",
     "@sqwiroux/zstore": "2.0.63",
     "@expo/vector-icons": "15.1.1",
