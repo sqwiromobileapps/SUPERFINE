@@ -6,17 +6,16 @@
     "allowJs": true,
     "checkJs": false,
     "module": "ES2020",
-    "moduleResolution": "node",
     "typeRoots": [
       "typings",
       "node_modules/@types",
       "node_modules/@expocraft-icons"
     ],
-    "baseUrl": "./src",
     "lib": [
       "es2020"
     ],
     "paths": {
+      "@sqwiro/*": ["./src/@sqwiro/*"],
       "react": [
         "./node_modules/@types/react"
       ],
@@ -24,163 +23,163 @@
         "./node_modules/@cloudhub-ux/graphql"
       ],
       "@sqwiro/app": [
-        "./@sqwiro/app"
+        "./src/@sqwiro/app"
       ],
       "@sqwiro/appcore": [
-        "./@sqwiro/appcore"
+        "./src/@sqwiro/appcore"
       ],
       "@sqwiro/customapps": [
-        "./@sqwiro/customapps"
+        "./src/@sqwiro/customapps"
       ],
       "@sqwiro/businessapps": [
-        "./@sqwiro/businessapps"
+        "./src/@sqwiro/businessapps"
       ],
       "@sqwiro/userapps": [
-        "./@sqwiro/userapps"
+        "./src/@sqwiro/userapps"
       ],
       "@sqwiro/customuserapps": [
-        "./@sqwiro/customuserapps"
+        "./src/@sqwiro/customuserapps"
       ],
       "@sqwiro/apiapps": [
-        "./@sqwiro/apiapps"
+        "./src/@sqwiro/apiapps"
       ],
       "@sqwiro/superadminapps": [
-        "./@sqwiro/superadminapps"
+        "./src/@sqwiro/superadminapps"
       ],
       "@sqwiro/superschedulerapps": [
-        "./@sqwiro/superschedulerapps"
+        "./src/@sqwiro/superschedulerapps"
       ],
       "@sqwiro/cmsapps": [
-        "./@sqwiro/cmsapps"
+        "./src/@sqwiro/cmsapps"
       ],
       "@sqwiro/websiteapps": [
-        "./@sqwiro/websiteapps"
+        "./src/@sqwiro/websiteapps"
       ],
       "@sqwiro/agribusinessapps": [
-        "./@sqwiro/agribusinessapps"
+        "./src/@sqwiro/agribusinessapps"
       ],
       "@sqwiro/tradingapps": [
-        "./@sqwiro/tradingapps"
+        "./src/@sqwiro/tradingapps"
       ],
       "@sqwiro/saccoapps": [
-        "./@sqwiro/saccoapps"
+        "./src/@sqwiro/saccoapps"
       ],
       "@sqwiro/lawfirmapps": [
-        "./@sqwiro/lawfirmapps"
+        "./src/@sqwiro/lawfirmapps"
       ],
       "@sqwiro/schedulingapps": [
-        "./@sqwiro/schedulingapps"
+        "./src/@sqwiro/schedulingapps"
       ],
       "@sqwiro/eschoolapps": [
-        "./@sqwiro/eschoolapps"
+        "./src/@sqwiro/eschoolapps"
       ],
       "@sqwiro/ecommerceapps": [
-        "./@sqwiro/ecommerceapps"
+        "./src/@sqwiro/ecommerceapps"
       ],
       "@sqwiro/countyapps": [
-        "./@sqwiro/countyapps"
+        "./src/@sqwiro/countyapps"
       ],
       "@sqwiro/hospitalapps": [
-        "./@sqwiro/hospitalapps"
+        "./src/@sqwiro/hospitalapps"
       ],
       "@sqwiro/tourismapps": [
-        "./@sqwiro/tourismapps"
+        "./src/@sqwiro/tourismapps"
       ],
       "@sqwiro/transportapps": [
-        "./@sqwiro/transportapps"
+        "./src/@sqwiro/transportapps"
       ],
       "@sqwiro/realestateapps": [
-        "./@sqwiro/realestateapps"
+        "./src/@sqwiro/realestateapps"
       ],
       "@sqwiro/insuranceapps": [
-        "./@sqwiro/insuranceapps"
+        "./src/@sqwiro/insuranceapps"
       ],
       "@sqwiro/fintechapps": [
-        "./@sqwiro/fintechapps"
+        "./src/@sqwiro/fintechapps"
       ],
       "@sqwiro/manufacturingapps": [
-        "./@sqwiro/manufacturingapps"
+        "./src/@sqwiro/manufacturingapps"
       ],
       "@sqwiro/eventiveapps": [
-        "./@sqwiro/eventiveapps"
+        "./src/@sqwiro/eventiveapps"
       ],
       "@sqwiro/mediaapps": [
-        "./@sqwiro/mediaapps"
+        "./src/@sqwiro/mediaapps"
       ],
       "@sqwiro/accountingapps": [
-        "./@sqwiro/accountingapps"
+        "./src/@sqwiro/accountingapps"
       ],
       "@sqwiro/socialmediaapps": [
-        "./@sqwiro/socialmediaapps"
+        "./src/@sqwiro/socialmediaapps"
       ],
       "@sqwiro/systemapps": [
-        "./@sqwiro/systemapps"
+        "./src/@sqwiro/systemapps"
       ],
       "@sqwiro/uniqueapps": [
-        "./@sqwiro/uniqueapps"
+        "./src/@sqwiro/uniqueapps"
       ],
       "@sqwiro/accountmanagementapps": [
-        "./@sqwiro/accountmanagementapps"
+        "./src/@sqwiro/accountmanagementapps"
       ],
       "@sqwiro/customercareapps": [
-        "./@sqwiro/customercareapps"
+        "./src/@sqwiro/customercareapps"
       ],
       "@sqwiro/kenyapoliticalapps": [
-        "./@sqwiro/kenyapoliticalapps"
+        "./src/@sqwiro/kenyapoliticalapps"
       ],
       "@sqwiro/ngoapps": [
-        "./@sqwiro/ngoapps"
+        "./src/@sqwiro/ngoapps"
       ],
       "@sqwiro/churchapps": [
-        "./@sqwiro/churchapps"
+        "./src/@sqwiro/churchapps"
       ],
       "@sqwiro/fundraisingapps": [
-        "./@sqwiro/fundraisingapps"
+        "./src/@sqwiro/fundraisingapps"
       ],
       "@sqwiro/awardmanagementapps": [
-        "./@sqwiro/awardmanagementapps"
+        "./src/@sqwiro/awardmanagementapps"
       ],
       "@sqwiro/billingapps": [
-        "./@sqwiro/billingapps"
+        "./src/@sqwiro/billingapps"
       ],
       "@sqwiro/propertymanagementapps": [
-        "./@sqwiro/propertymanagementapps"
+        "./src/@sqwiro/propertymanagementapps"
       ],
       "@sqwiro/professionalservicesapps": [
-        "./@sqwiro/professionalservicesapps"
+        "./src/@sqwiro/professionalservicesapps"
       ],
       "@sqwiro/automotiveapps": [
-        "./@sqwiro/automotiveapps"
+        "./src/@sqwiro/automotiveapps"
       ],
       "@sqwiro/beautyapps": [
-        "./@sqwiro/beautyapps"
+        "./src/@sqwiro/beautyapps"
       ],
       "@sqwiro/governmentapps": [
-        "./@sqwiro/governmentapps"
+        "./src/@sqwiro/governmentapps"
       ],
       "@sqwiro/charityapps": [
-        "./@sqwiro/charityapps"
+        "./src/@sqwiro/charityapps"
       ],
       "@sqwiro/aiapps": [
-        "./@sqwiro/aiapps"
+        "./src/@sqwiro/aiapps"
       ],
       "@sqwiro/cloudhubapps": [
-        "./@sqwiro/cloudhubapps"
+        "./src/@sqwiro/cloudhubapps"
       ],
       "@sqwiro/web3apps": [
-        "./@sqwiro/web3apps"
+        "./src/@sqwiro/web3apps"
       ],
       "@sqwiro/blockchainapps": [
-        "./@sqwiro/blockchainapps"
+        "./src/@sqwiro/blockchainapps"
       ],
       "@sqwiro/nativeapps": [
-        "./@sqwiro/nativeapps"
+        "./src/@sqwiro/nativeapps"
       ],
       "@sqwiro/hrapps": [
-        "./@sqwiro/hrapps"
+        "./src/@sqwiro/hrapps"
       ],
       "@sqwiro/filehostingapps": [
-        "./@sqwiro/filehostingapps"
+        "./src/@sqwiro/filehostingapps"
       ]
     },
     "skipLibCheck": true,
