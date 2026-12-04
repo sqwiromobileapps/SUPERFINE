@@ -1,0 +1,138 @@
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/categories/ExpoNotificationCategoriesModule.kt b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/categories/ExpoNotificationCategoriesModule.kt
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/categories/ExpoNotificationCategoriesModule.kt
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/categories/ExpoNotificationCategoriesModule.kt
+@@ -49,6 +49,10 @@ class NotificationActionRecord : Record {
+   class Options : Record {
+     @Field
+     val opensAppToForeground = true
++
++    // SQWIRO MOB-429: honoured on Android 12+ too (it was iOS only)
++    @Field
++    val isAuthenticationRequired = false
+   }
+ }
+ 
+@@ -99,7 +103,8 @@ open class ExpoNotificationCategoriesModule : Module() {
+             actionMap.identifier,
+             actionMap.buttonTitle,
+             actionMap.options.opensAppToForeground,
+-            textInputOptions.placeholder
++            textInputOptions.placeholder,
++            actionMap.options.isAuthenticationRequired
+           )
+         )
+       } else {
+@@ -107,7 +112,8 @@ open class ExpoNotificationCategoriesModule : Module() {
+           NotificationAction(
+             actionMap.identifier,
+             actionMap.buttonTitle,
+-            actionMap.options.opensAppToForeground
++            actionMap.options.opensAppToForeground,
++            actionMap.options.isAuthenticationRequired
+           )
+         )
+       }
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
+@@ -12,20 +12,32 @@ import java.io.Serializable;
+  *
+  */
+ public class NotificationAction implements Parcelable, Serializable {
++  // SQWIRO MOB-429: pinned to the id 56.0.15 computed, so categories stored before isAuthenticationRequired still read.
++  private static final long serialVersionUID = 0xad8e49e2f729a669L;
+   private final String mIdentifier;
+   private final String mTitle;
+   private final boolean mOpensAppToForeground;
++  // SQWIRO MOB-429: the action needs the phone unlocked (Android 12+). Kept in the stored category (Serializable) and in
++  // the Parcel, right after mOpensAppToForeground: setCategory hands the category to NotificationsService in an Intent,
++  // so a flag left out of the Parcel was stored false. (No SQWIRO app had shipped an action, so no older Parcel exists.)
++  private boolean mIsAuthenticationRequired;
+ 
+   public NotificationAction(String identifier, String title, boolean opensAppToForeground) {
++    this(identifier, title, opensAppToForeground, false);
++  }
++
++  public NotificationAction(String identifier, String title, boolean opensAppToForeground, boolean isAuthenticationRequired) {
+     mIdentifier = identifier;
+     mTitle = title;
+     mOpensAppToForeground = opensAppToForeground;
++    mIsAuthenticationRequired = isAuthenticationRequired;
+   }
+ 
+   protected NotificationAction(Parcel in) {
+     mIdentifier = in.readString();
+     mTitle = in.readString();
+     mOpensAppToForeground = in.readByte() != 0;
++    mIsAuthenticationRequired = in.readByte() != 0;
+   }
+ 
+   @Override
+@@ -33,6 +45,7 @@ public class NotificationAction implements Parcelable, Serializable {
+     dest.writeString(mIdentifier);
+     dest.writeString(mTitle);
+     dest.writeByte((byte) (mOpensAppToForeground ? 1 : 0));
++    dest.writeByte((byte) (mIsAuthenticationRequired ? 1 : 0));
+   }
+ 
+   @Override
+@@ -63,4 +76,8 @@ public class NotificationAction implements Parcelable, Serializable {
+   public boolean opensAppToForeground() {
+     return mOpensAppToForeground;
+   }
++
++  public boolean isAuthenticationRequired() {
++    return mIsAuthenticationRequired;
++  }
+ }
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/TextInputNotificationAction.java b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/TextInputNotificationAction.java
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/TextInputNotificationAction.java
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/TextInputNotificationAction.java
+@@ -6,10 +6,16 @@ import android.os.Parcel;
+  * A class representing a single direct reply notification action.
+  */
+ public class TextInputNotificationAction extends NotificationAction {
++  // SQWIRO MOB-429: pinned to the id 56.0.15 computed, so categories stored before the new constructor still read.
++  private static final long serialVersionUID = 0x7a6bb53dd6ccf5ddL;
+   private final String mPlaceholder;
+ 
+   public TextInputNotificationAction(String identifier, String title, boolean opensAppToForeground, String placeholder) {
+-    super(identifier, title, opensAppToForeground);
++    this(identifier, title, opensAppToForeground, placeholder, false);
++  }
++
++  public TextInputNotificationAction(String identifier, String title, boolean opensAppToForeground, String placeholder, boolean isAuthenticationRequired) {
++    super(identifier, title, opensAppToForeground, isAuthenticationRequired);
+     mPlaceholder = placeholder;
+   }
+ 
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+@@ -76,7 +76,16 @@ open class ExpoNotificationBuilder(
+ 
+   protected fun buildButtonAction(action: NotificationAction): NotificationCompat.Action {
+     val intent = createNotificationResponseIntent(context, notification, action)
+-    return NotificationCompat.Action.Builder(icon, action.title, intent).build()
++    return NotificationCompat.Action.Builder(icon, action.title, intent).requireUnlockIfAsked(action).build()
++  }
++
++  // SQWIRO MOB-429: an action whose category asks isAuthenticationRequired needs the phone unlocked, on Android 12+
++  // (API 31, where the platform supports it). Android 11 and older are unchanged.
++  private fun NotificationCompat.Action.Builder.requireUnlockIfAsked(action: NotificationAction): NotificationCompat.Action.Builder {
++    if (action.isAuthenticationRequired && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
++      setAuthenticationRequired(true)
++    }
++    return this
+   }
+ 
+   protected fun buildTextInputAction(action: TextInputNotificationAction): NotificationCompat.Action {
+@@ -86,7 +95,7 @@ open class ExpoNotificationBuilder(
+       .build()
+ 
+     return NotificationCompat.Action.Builder(icon, action.title, intent)
+-      .addRemoteInput(remoteInput).build()
++      .addRemoteInput(remoteInput).requireUnlockIfAsked(action).build()
+   }
+ 
+   override suspend fun build(): Notification {
