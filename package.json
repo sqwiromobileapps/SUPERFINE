@@ -229,8 +229,7 @@
       ],
       "android": {
         "buildFromSource": [
-          "expo-navigation-bar",
-          "expo-notifications"
+          "expo-navigation-bar"
         ]
       }
     }
