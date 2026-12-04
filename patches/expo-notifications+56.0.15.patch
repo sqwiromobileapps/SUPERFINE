@@ -35,7 +35,7 @@ diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/
 diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
 --- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
 +++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/model/NotificationAction.java
-@@ -12,14 +12,24 @@ import java.io.Serializable;
+@@ -12,20 +12,32 @@ import java.io.Serializable;
   *
   */
  public class NotificationAction implements Parcelable, Serializable {
@@ -44,8 +44,9 @@ diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/
    private final String mIdentifier;
    private final String mTitle;
    private final boolean mOpensAppToForeground;
-+  // SQWIRO MOB-429: the action needs the phone unlocked (Android 12+). Kept in the stored category (Serializable) only:
-+  // the Parcel layout is unchanged, and a response never needs it.
++  // SQWIRO MOB-429: the action needs the phone unlocked (Android 12+). Kept in the stored category (Serializable) and in
++  // the Parcel, right after mOpensAppToForeground: setCategory hands the category to NotificationsService in an Intent,
++  // so a flag left out of the Parcel was stored false. (No SQWIRO app had shipped an action, so no older Parcel exists.)
 +  private boolean mIsAuthenticationRequired;
  
    public NotificationAction(String identifier, String title, boolean opensAppToForeground) {
@@ -60,7 +61,22 @@ diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/
    }
  
    protected NotificationAction(Parcel in) {
-@@ -63,4 +73,8 @@ public class NotificationAction implements Parcelable, Serializable {
+     mIdentifier = in.readString();
+     mTitle = in.readString();
+     mOpensAppToForeground = in.readByte() != 0;
++    mIsAuthenticationRequired = in.readByte() != 0;
+   }
+ 
+   @Override
+@@ -33,6 +45,7 @@ public class NotificationAction implements Parcelable, Serializable {
+     dest.writeString(mIdentifier);
+     dest.writeString(mTitle);
+     dest.writeByte((byte) (mOpensAppToForeground ? 1 : 0));
++    dest.writeByte((byte) (mIsAuthenticationRequired ? 1 : 0));
+   }
+ 
+   @Override
+@@ -63,4 +76,8 @@ public class NotificationAction implements Parcelable, Serializable {
    public boolean opensAppToForeground() {
      return mOpensAppToForeground;
    }
